@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "numerai-backtest"
+version = "0.1.0"
+description = "Embargoed walk-forward backtesting, scoring, neutralization, and model comparison for Numerai."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pyarrow>=14.0",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+examples = ["lightgbm>=4.0"]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+include = ["numerai_backtest*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
